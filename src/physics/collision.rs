@@ -1,6 +1,6 @@
 //! Axis-aligned hitboxes and the contacts between them.
 
-use bevy::math::bounding::{Aabb2d, IntersectsVolume};
+use bevy::shape::{Aabb2d, IntersectsVolume};
 use bevy::prelude::*;
 
 /// The box, centered on the entity position, in which the entity can be touched.
