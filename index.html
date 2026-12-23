@@ -1,0 +1,50 @@
+<html>
+  <head>
+    <meta charset="utf-8"/>
+    <style>
+      body {
+        background: linear-gradient(
+          135deg,
+          white 0%,
+          white 49%,
+          black 49%,
+          black 51%,
+          white 51%,
+          white 100%
+        );
+        background-repeat: repeat;
+        background-size: 20px 20px;
+      }
+      canvas {
+        background-color: white;
+      }
+    </style>
+  </head>
+  <script>
+    // Browsers keep audio suspended until the player interacts with the page, while the game opens
+    // its audio output at launch: remember it, and resume it on the first key press or click.
+    // This is a separate script because wasm.js picks up AudioContext as soon as it is imported.
+    const audioContexts = []
+    window.AudioContext = class extends window.AudioContext {
+      constructor(...args) {
+        super(...args)
+        audioContexts.push(this)
+      }
+    }
+    for (const event of ['keydown', 'pointerdown']) {
+      window.addEventListener(
+        event,
+        () => {
+          for (const context of audioContexts) {
+            if (context.state === 'suspended') context.resume()
+          }
+        },
+        { capture: true }
+      )
+    }
+  </script>
+  <script type="module">
+    import init from './target/wasm.js'
+    init()
+  </script>
+</html>
