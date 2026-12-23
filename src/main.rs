@@ -8,6 +8,7 @@ mod math;
 mod physics;
 mod player;
 mod progression;
+mod soundtrack;
 
 use bevy::prelude::*;
 use bevy::render::settings::{Backends, RenderCreation, WgpuSettings};

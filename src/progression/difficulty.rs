@@ -13,7 +13,7 @@ const LEVEL_NAMES: [&str; 6] = [
     "STILL OK?",
     "!YOU'LL DIE!",
 ];
-const MAX_DIFFICULTY_LEVEL: u32 = LEVEL_NAMES.len() as u32 - 1;
+pub const MAX_DIFFICULTY_LEVEL: u32 = LEVEL_NAMES.len() as u32 - 1;
 const SECONDS_BEFORE_NEXT_LEVEL: u32 = 30;
 
 pub fn plugin(app: &mut App) {

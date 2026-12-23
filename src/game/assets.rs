@@ -7,6 +7,16 @@ const FONT_PATH: &str = "fonts/FiraSans-Bold.ttf";
 const SYMBOL_FONT_PATH: &str = "fonts/DejaVuSans-Bold.ttf";
 const PLAYER_SPRITE_SHEET_PATH: &str = "sprites/woman.png";
 const ZOMBIE_SPRITE_SHEET_PATH: &str = "sprites/zombie.png";
+/// From the calmest to the most tense, written by `tools/compose_soundtrack.py`.
+/// One layer per difficulty level.
+pub const SOUNDTRACK_LAYER_PATHS: [&str; 6] = [
+    "music/0_dread.ogg",
+    "music/1_heartbeat.ogg",
+    "music/2_pursuit.ogg",
+    "music/3_swarm.ogg",
+    "music/4_assault.ogg",
+    "music/5_apocalypse.ogg",
+];
 
 /// Size of one frame of a character sprite sheet, in pixels
 const CHARACTER_FRAME_SIZE: UVec2 = UVec2::new(77, 77);
@@ -38,6 +48,8 @@ pub struct GameAssets {
     pub font: Handle<Font>,
     /// Has the symbols `font` lacks, such as the hearts of the scoreboard
     pub symbol_font: Handle<Font>,
+    /// Layers of the soundtrack, meant to be played together
+    pub soundtrack_layers: [Handle<AudioSource>; SOUNDTRACK_LAYER_PATHS.len()],
     player_sprite_sheet: Handle<Image>,
     zombie_sprite_sheet: Handle<Image>,
     /// Shared by every character: all sprite sheets use the same grid
@@ -62,6 +74,7 @@ impl FromWorld for GameAssets {
             background: asset_server.load(BACKGROUND_PATH),
             font: asset_server.load(FONT_PATH),
             symbol_font: asset_server.load(SYMBOL_FONT_PATH),
+            soundtrack_layers: SOUNDTRACK_LAYER_PATHS.map(|path| asset_server.load(path)),
             player_sprite_sheet: asset_server.load(PLAYER_SPRITE_SHEET_PATH),
             zombie_sprite_sheet: asset_server.load(ZOMBIE_SPRITE_SHEET_PATH),
             character_layout,

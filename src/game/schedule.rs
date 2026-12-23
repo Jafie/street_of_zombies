@@ -24,7 +24,7 @@ pub enum GameSet {
     Cleanup,
     /// Spawn new ennemies and bonus drops
     Spawn,
-    /// Update what is shown: sprite animation, hit flash tint and HUD
+    /// Update what is shown: sprite animation, hit flash tint, HUD and soundtrack
     Presentation,
 }
 

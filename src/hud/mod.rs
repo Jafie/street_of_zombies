@@ -1,7 +1,8 @@
 //! The text over the game: the title screen, the scoreboard in the black bands around the play
-//! area, and the game over panel.
+//! area, the game over panel, and the button that cuts the music.
 
 mod game_over;
+mod music_button;
 mod scoreboard;
 mod title_screen;
 
@@ -18,7 +19,12 @@ const TITLE_SHADOW: TextShadow = TextShadow {
 };
 
 pub fn plugin(app: &mut App) {
-    app.add_plugins((title_screen::plugin, scoreboard::plugin, game_over::plugin));
+    app.add_plugins((
+        title_screen::plugin,
+        scoreboard::plugin,
+        game_over::plugin,
+        music_button::plugin,
+    ));
 }
 
 fn text_font(font: &Handle<Font>, font_size: f32) -> TextFont {

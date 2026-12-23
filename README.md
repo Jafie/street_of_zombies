@@ -13,6 +13,8 @@ Unfortunately, some issues appeared when running the project locally, due to a l
 
 [ Arrows on keyboard ] ==> Movements
 
+[ M ] or click on the music icon ==> Music on / off
+
 ## Want to try ?
 
 [You can try the game on this webpage!](https://jafie.github.io/street_of_zombies/)
@@ -46,16 +48,14 @@ cargo run
 - [x] Weapon system.
 - [x] Projectile system with interface.
 - [x] Diagonal movements.
-- [ ] Soundtrack.
+- [x] Soundtrack.
 - [x] Ennemy movements.
 - [x] Ennemy spawn.
 - [x] Ennemy AI (currently, simple movements)
 - [x] Sprite usage.
 - [x] Map limit.
-- [ ] Bonus (Change weapons and Projectile types).
+- [x] Bonus (Change weapons and Projectile types).
 - [x] Scoreboard + Player health.
-- [ ] Complete web version for Bevy 0.12
-- [ ] Fix latest position bugs
 
 ## Screenshots and Gameplay
 
